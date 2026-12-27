@@ -46,7 +46,7 @@ export default function App() {
 
   const sendCustom = (e) => {
     e.preventDefault();
-    whatsapp(`Akaar.lab custom order enquiry\nName: ${custom.name}\nEmail: ${custom.email}\nStyle: ${custom.style}\nDimensions: ${custom.dimensions}\nMaterial: ${custom.material}\nColour: ${custom.colour}\nQuantity: ${custom.quantity}\nDetails: ${custom.details}`);
+    whatsapp(`akaar.lab custom order enquiry\nName: ${custom.name}\nEmail: ${custom.email}\nStyle: ${custom.style}\nDimensions: ${custom.dimensions}\nMaterial: ${custom.material}\nColour: ${custom.colour}\nQuantity: ${custom.quantity}\nDetails: ${custom.details}`);
   };
 
   return <div className="app-shell">
@@ -183,7 +183,7 @@ export default function App() {
 
         <div className="cart-total"><span>Subtotal</span><strong>{money(cart.reduce((s,p)=>s+Number(p.price_paise||0),0))}</strong></div>
 
-        <button className="btn btn-dark" onClick={()=>whatsapp(`Akaar.lab order enquiry\n${cart.map(p=>`${p.name} — ${money(p.price_paise)}`).join('\n')}`)}>Continue on WhatsApp <ArrowUpRight size={17}/></button>
+        <button className="btn btn-dark" onClick={()=>whatsapp(`akaar.lab order enquiry\n${cart.map(p=>`${p.name} — ${money(p.price_paise)}`).join('\n')}`)}>Continue on WhatsApp <ArrowUpRight size={17}/></button>
       </> : <div className="empty-cart">
         <ShoppingBag size={28}/>
         <p>Your bag is waiting for something good.</p>
@@ -194,3 +194,4 @@ export default function App() {
     <div className="toast" role="status" aria-live="polite" data-show={!!notice}>{notice}</div>
   </div>;
 }
+
