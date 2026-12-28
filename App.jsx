@@ -49,7 +49,7 @@ export default function App() {
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .then(({ data, error }) => {
-        if (!error && data?.length) setProducts(data);
+        if (!error) setProducts(data || []);
       });
   }, []);
 
