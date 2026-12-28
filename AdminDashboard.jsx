@@ -14,7 +14,6 @@ export default function AdminDashboard({ onBack }) {
   const [checking, setChecking] = useState(true);
   const [session, setSession] = useState(null);
   const [authorized, setAuthorized] = useState(false);
-  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [products, setProducts] = useState([]);
@@ -76,7 +75,13 @@ export default function AdminDashboard({ onBack }) {
     event.preventDefault();
     setError('');
     setChecking(true);
-    const { data, error: loginError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    const adminEmail = import.meta.env.VITE_ADMIN_EMAIL;
+    if (!adminEmail) {
+      setError('Admin login is not configured. Add VITE_ADMIN_EMAIL in Vercel Environment Variables, then redeploy.');
+      setChecking(false);
+      return;
+    }
+    const { data, error: loginError } = await supabase.auth.signInWithPassword({ email: adminEmail.trim(), password });
     if (loginError) { setError(loginError.message); setChecking(false); return; }
     await verifyAdmin(data.session);
   };
@@ -156,10 +161,9 @@ export default function AdminDashboard({ onBack }) {
       <section className="admin-login">
         <div className="eyebrow">AK AAR.LAB / STORE MANAGEMENT</div>
         <h1>Admin <em>sign in.</em></h1>
-        <p>Sign in with the administrator account created in Supabase.</p>
+        <p>Enter the store administrator password to continue.</p>
         <form onSubmit={login}>
-          <label>Email address<input type="email" required value={email} onChange={e => setEmail(e.target.value)} autoComplete="username"/></label>
-          <label>Password<input type="password" required value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password"/></label>
+          <label>Admin password<input type="password" required value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password"/></label>
           {error && <p className="admin-error">{error}</p>}
           <button className="btn btn-light" type="submit">Sign in <ArrowLeft size={16}/></button>
         </form>
