@@ -228,3 +228,15 @@
 .benchy-art .art-label,.benchy-art .art-index{z-index:2}
 @keyframes benchyFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
 @media(max-width:700px){.benchy-art{height:310px;min-height:310px}.benchy-illustration{width:100%;max-width:460px}.benchy-art .art-index{top:5px}}
+
+/* Simple, labelled nine-colour picker */
+.colour-picker-heading{margin-bottom:12px}
+.colour-picker-heading strong{font-size:11px;color:#555449}
+.colour-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.colour-option{min-width:0;min-height:42px;display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid #d0cec4;border-radius:4px;background:#f8f7f2;color:#292920;font:11px 'DM Sans',sans-serif;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.colour-option:hover{border-color:#777568;background:#fff}
+.colour-option.selected{border:2px solid #171812;background:#fff;font-weight:700;padding:6px 8px}
+.colour-dot{width:17px;height:17px;flex:0 0 17px;border-radius:50%;border:1px solid #aaa99f;display:inline-block}
+.colour-dot.colour-white{border:1px solid #9b9b92;box-shadow:inset 0 0 0 2px #fff}
+.colour-dot.colour-black{border-color:#171717}
+@media(max-width:420px){.colour-swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.colour-option{font-size:10px;padding:6px;gap:5px}}
