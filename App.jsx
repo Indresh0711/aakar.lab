@@ -23,8 +23,8 @@ export default function App() {
   const [products, setProducts] = useState(demoProducts);
   const [cart, setCart] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [selectedColour, setSelectedColour] = useState('Black');
-  const availableColours = ['Black', 'White', 'Grey', 'Red', 'Blue', 'Green', 'Yellow', 'Beige'];
+  const [selectedColours, setSelectedColours] = useState({});
+  const availableColours = ['Red', 'Blue', 'Green', 'Black', 'Yellow', 'Pink', 'White', 'Brown', 'Cyan'];
   const [category, setCategory] = useState('ALL');
   const [page, setPage] = useState('shop');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -48,7 +48,7 @@ export default function App() {
     if (!supabase) return;
 
     supabase.from('products')
-      .select('id,name,description,category,price_paise,image_url,is_active')
+      .select('id,name,description,category,price_paise,image_url,is_active,colour_parts')
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .then(({ data, error }) => {
@@ -67,13 +67,17 @@ export default function App() {
 
   const openProduct = (product) => {
     setSelectedProduct(product);
-    setSelectedColour('Black');
+    const parts = Array.isArray(product.colour_parts) ? product.colour_parts : [];
+    setSelectedColours(Object.fromEntries(parts.map(part => [part, 'Black'])));
   };
 
-  const add = (product, colour = selectedColour) => {
-    setCart(items => [...items, { ...product, cartColour: colour, cartKey: `${product.id}-${colour}-${Date.now()}-${Math.random()}` }]);
+  const add = (product) => {
+    const parts = Array.isArray(product.colour_parts) ? product.colour_parts : [];
+    const choices = Object.fromEntries(parts.map(part => [part, selectedColours[part] || 'Black']));
+    setCart(items => [...items, { ...product, cartColourParts: choices, cartKey: `${product.id}-${Date.now()}-${Math.random()}` }]);
     setSelectedProduct(null);
-    setNotice(`${product.name} (${colour}) added to your bag`);
+    const summary = Object.entries(choices).map(([part, colour]) => `${part}: ${colour}`).join(', ');
+    setNotice(`${product.name}${summary ? ` (${summary})` : ''} added to your bag`);
     setTimeout(() => setNotice(''), 2400);
   };
 
@@ -485,7 +489,7 @@ export default function App() {
               <div className="cart-list">
                 {cart.map((p, i) => (
                   <div className="cart-row" key={p.cartKey || `${p.id}-${i}`}>
-                    <div><strong>{p.name}</strong><p>{p.description}</p><span className="cart-colour">Colour: {p.cartColour || 'Not selected'}</span></div>
+                    <div><strong>{p.name}</strong><p>{p.description}</p><span className="cart-colour">{Object.keys(p.cartColourParts || {}).length ? Object.entries(p.cartColourParts).map(([part, colour]) => `${part}: ${colour}`).join(' · ') : 'Standard colour'}</span></div>
                     <strong>{money(p.price_paise)}</strong>
                     <button className="remove" onClick={() => setCart(items => items.filter((_, n) => n !== i))}>Remove</button>
                   </div>
@@ -497,7 +501,7 @@ export default function App() {
                 <strong>{money(cart.reduce((s, p) => s + Number(p.price_paise || 0), 0))}</strong>
               </div>
 
-              <button className="btn btn-dark" onClick={() => whatsapp(`akaar.lab order enquiry\n${cart.map(p => `${p.name} | Colour: ${p.cartColour || 'Not selected'} — ${money(p.price_paise)}`).join('\n')}`)}>
+              <button className="btn btn-dark" onClick={() => whatsapp(`akaar.lab order enquiry\n${cart.map(p => `${p.name} | ${Object.entries(p.cartColourParts || {}).map(([part, colour]) => `${part}: ${colour}`).join(', ') || 'Standard colour'} — ${money(p.price_paise)}`).join('\n')}`)}>
                 Continue on WhatsApp <ArrowUpRight size={17} />
               </button>
             </>
@@ -527,15 +531,21 @@ export default function App() {
               <p className="product-modal-description">{selectedProduct.description || 'Thoughtfully designed and 3D printed by Akaar.lab.'}</p>
               <div className="modal-detail-line"><span>Product</span><strong>{selectedProduct.name}</strong></div>
               <div className="modal-detail-line"><span>Category</span><strong>{selectedProduct.category || '3D printed object'}</strong></div>
-              <div className="colour-picker">
-                <div className="colour-picker-heading"><span>Choose a colour</span><strong>{selectedColour}</strong></div>
-                <div className="colour-swatches">
-                  {availableColours.map(colour => (
-                    <button key={colour} type="button" className={`colour-swatch colour-${colour.toLowerCase()} ${selectedColour === colour ? 'selected' : ''}`} onClick={() => setSelectedColour(colour)} aria-label={colour} aria-pressed={selectedColour === colour} title={colour} />
+              {Array.isArray(selectedProduct.colour_parts) && selectedProduct.colour_parts.length >= 2 && (
+                <div className="multi-colour-options">
+                  {selectedProduct.colour_parts.map(part => (
+                    <div className="colour-picker" key={part}>
+                      <div className="colour-picker-heading"><span>{part}</span><strong>{selectedColours[part] || 'Black'}</strong></div>
+                      <div className="colour-swatches">
+                        {availableColours.map(colour => (
+                          <button key={colour} type="button" className={`colour-swatch colour-${colour.toLowerCase()} ${selectedColours[part] === colour ? 'selected' : ''}`} onClick={() => setSelectedColours(current => ({...current, [part]: colour}))} aria-label={`${part}: ${colour}`} aria-pressed={selectedColours[part] === colour} title={colour} />
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
-              </div>
-              <button className="btn btn-light modal-add-button" onClick={() => add(selectedProduct, selectedColour)}><ShoppingBag size={17} /> Add to bag <ArrowUpRight size={17} /></button>
+              )}
+              <button className="btn btn-light modal-add-button" onClick={() => add(selectedProduct)}><ShoppingBag size={17} /> Add to bag <ArrowUpRight size={17} /></button>
               <p className="modal-note">Colour selection is saved with your cart item. Final colour availability can be confirmed with us before production.</p>
             </div>
           </section>
