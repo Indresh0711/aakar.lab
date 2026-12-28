@@ -262,14 +262,44 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="hero-art">
-                <div className="art-orbit orbit-one" />
-                <div className="art-orbit orbit-two" />
-                <div className="hero-shape shape-a" />
-                <div className="hero-shape shape-b" />
-                <div className="hero-shape shape-c" />
+              <div className="hero-art benchy-art">
+                <div className="benchy-glow" />
+                <svg className="benchy-illustration" viewBox="0 0 620 470" role="img" aria-label="A red 3D-printed Benchy boat model">
+                  <defs>
+                    <linearGradient id="benchyHull" x1="0" y1="0" x2="0.8" y2="1">
+                      <stop offset="0" stopColor="#ff7565" />
+                      <stop offset="0.48" stopColor="#e64236" />
+                      <stop offset="1" stopColor="#9f211d" />
+                    </linearGradient>
+                    <linearGradient id="benchyCabin" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stopColor="#ff8873" />
+                      <stop offset="1" stopColor="#b82b25" />
+                    </linearGradient>
+                    <filter id="benchyShadow" x="-30%" y="-30%" width="160%" height="170%">
+                      <feGaussianBlur stdDeviation="13" />
+                    </filter>
+                  </defs>
+                  <ellipse cx="315" cy="382" rx="225" ry="28" fill="#000" opacity=".3" filter="url(#benchyShadow)" />
+                  <path d="M78 278 Q93 265 127 269 L518 245 Q544 244 552 265 L529 322 Q509 374 438 389 L183 389 Q117 384 91 334 Z" fill="url(#benchyHull)" stroke="#ff9a83" strokeWidth="4" />
+                  <path d="M91 280 Q191 300 293 286 Q425 271 548 258" fill="none" stroke="#ffb09b" strokeWidth="8" opacity=".8" />
+                  <path d="M105 300 Q250 319 520 279 M111 314 Q260 333 513 294 M120 329 Q285 347 500 309 M136 346 Q290 360 481 325 M160 363 Q305 373 457 344" fill="none" stroke="#8e211e" strokeWidth="3" opacity=".42" />
+                  <path d="M201 266 L218 151 Q222 133 244 133 L363 133 Q385 133 390 154 L402 277 Z" fill="url(#benchyCabin)" stroke="#ff9a83" strokeWidth="4" />
+                  <path d="M224 173 L275 173 L274 226 L217 226 Z" fill="#542b2b" stroke="#ffb19a" strokeWidth="5" />
+                  <path d="M294 171 L368 171 L374 224 L294 224 Z" fill="#542b2b" stroke="#ffb19a" strokeWidth="5" />
+                  <path d="M220 141 L385 141 L399 158 L207 158 Z" fill="#ff8b78" stroke="#ffb19a" strokeWidth="4" />
+                  <path d="M263 131 L263 70 Q263 57 278 57 L309 57 Q324 57 324 72 L324 135 Z" fill="#df4135" stroke="#ff9b83" strokeWidth="4" />
+                  <path d="M258 70 L329 70 L329 83 L258 83 Z" fill="#ff8d78" />
+                  <path d="M278 58 L278 45 Q278 38 286 38 L302 38 Q310 38 310 46 L310 58" fill="#a92a24" stroke="#ff9b83" strokeWidth="3" />
+                  <path d="M87 273 L184 264 L200 283 L95 295 Z" fill="#ff806c" stroke="#ffb19a" strokeWidth="3" />
+                  <path d="M403 269 L525 250" stroke="#ffb09b" strokeWidth="7" strokeLinecap="round" />
+                  <circle cx="472" cy="309" r="17" fill="#6f1d1b" stroke="#ff9d87" strokeWidth="5" />
+                  <path d="M101 284 Q240 301 538 263" fill="none" stroke="#ffd0bd" strokeWidth="2" opacity=".65" />
+                  <path d="M145 378 Q300 402 439 380" fill="none" stroke="#ff9d87" strokeWidth="3" opacity=".6" />
+                  <path d="M210 240 L382 240 M205 251 L389 251 M207 262 L393 262" stroke="#8f211e" strokeWidth="2" opacity=".32" />
+                  <path d="M272 95 L315 95 M272 104 L315 104 M272 113 L315 113" stroke="#8f211e" strokeWidth="2" opacity=".4" />
+                </svg>
                 <div className="art-label"><Sparkles size={14} /> DESIGNED WITH INTENTION</div>
-                <div className="art-index">01 / 03</div>
+                <div className="art-index">01 / 03 · 3D PRINTING</div>
               </div>
 
               <div className="hero-bottom">
