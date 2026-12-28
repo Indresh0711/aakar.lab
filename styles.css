@@ -223,8 +223,8 @@
 
 /* Benchy feature artwork */
 .benchy-art{min-height:400px;overflow:hidden;isolation:isolate}
-.benchy-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(ellipse,#d94c3e22 0%,#d94c3e08 48%,transparent 72%);filter:blur(12px)}
-.benchy-illustration{position:relative;z-index:1;width:min(100%,570px);height:auto;overflow:visible;filter:drop-shadow(12px 22px 17px #0008);animation:benchyFloat 6s ease-in-out infinite}
+.benchy-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(ellipse,#ffffff24 0%,#ffffff0b 48%,transparent 72%);filter:blur(12px)}
+.benchy-illustration{position:relative;z-index:1;width:min(100%,570px);height:auto;overflow:visible;filter:drop-shadow(8px 18px 16px #0007);animation:benchyFloat 6s ease-in-out infinite}.benchy-photo{display:block;object-fit:contain;border-radius:2px}
 .benchy-art .art-label,.benchy-art .art-index{z-index:2}
 @keyframes benchyFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
 @media(max-width:700px){.benchy-art{height:310px;min-height:310px}.benchy-illustration{width:100%;max-width:460px}.benchy-art .art-index{top:5px}}
