@@ -2,6 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Box, Menu, Plus, ShoppingBag, Sparkles, X, Upload, File, CheckCircle } from 'lucide-react';
 import { supabase } from './lib/supabase';
+import AdminDashboard from './AdminDashboard.jsx';
 
 const demoProducts = [
   { id: 'demo-1', name: 'Orbit Desk Object', category: 'DESK OBJECTS', description: 'A sculptural little centrepiece for your everyday workspace.', price_paise: 79900, image_url: '', is_active: true },
@@ -213,6 +214,9 @@ export default function App() {
           <a href="#about" onClick={() => setMenuOpen(false)}>
             Our approach
           </a>
+          <button onClick={() => { setPage('admin'); setMenuOpen(false); }}>
+            Admin
+          </button>
         </nav>
 
         <div className="header-actions">
@@ -457,6 +461,8 @@ export default function App() {
           </form>
         </main>
       )}
+
+      {page === 'admin' && <AdminDashboard onBack={() => setPage('shop')} />}
 
       {page === 'cart' && (
         <main className="form-page cart-page">
