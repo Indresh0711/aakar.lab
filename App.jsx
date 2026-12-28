@@ -262,13 +262,6 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="hero-art benchy-art">
-                <div className="benchy-glow" />
-                <img className="benchy-illustration benchy-photo" src="/benchy.jpg" alt="White 3D-printed Benchy boat with visible layer lines, cabin, chimney and porthole" />
-                <div className="art-label"><Sparkles size={14} /> DESIGNED WITH INTENTION</div>
-                <div className="art-index">01 / 03 · 3D PRINTING</div>
-              </div>
-
               <div className="hero-bottom">
                 <span>DESIGN-LED 3D PRINTING</span>
                 <span>MADE IN INDIA ↓</span>
