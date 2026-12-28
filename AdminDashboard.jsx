@@ -4,7 +4,8 @@ import { supabase } from './lib/supabase';
 
 const emptyProduct = {
   name: '', description: '', category: 'DESK OBJECTS',
-  price: '', stock: '0', image_url: '', is_active: true
+  price: '', stock: '0', image_url: '', is_active: true,
+  multi_colour: false, colour_parts_text: 'Main Body, Other Part'
 };
 
 const slugify = (value) => value.toLowerCase().trim()
@@ -64,7 +65,7 @@ export default function AdminDashboard({ onBack }) {
   const loadProducts = async () => {
     setLoading(true);
     const { data, error: loadError } = await supabase.from('products')
-      .select('id,name,slug,description,category,price_paise,stock,image_url,is_active,created_at')
+      .select('id,name,slug,description,category,price_paise,stock,image_url,is_active,colour_parts,created_at')
       .order('created_at', { ascending: false });
     if (loadError) setError(loadError.message);
     else setProducts(data || []);
@@ -102,7 +103,9 @@ export default function AdminDashboard({ onBack }) {
       category: product.category || 'DESK OBJECTS',
       price: String((Number(product.price_paise || 0) / 100)),
       stock: String(product.stock ?? 0), image_url: product.image_url || '',
-      is_active: product.is_active !== false
+      is_active: product.is_active !== false,
+      multi_colour: Array.isArray(product.colour_parts) && product.colour_parts.length >= 2,
+      colour_parts_text: Array.isArray(product.colour_parts) ? product.colour_parts.join(', ') : 'Main Body, Other Part'
     });
     setImageFile(null); setError('');
     document.getElementById('admin-editor')?.scrollIntoView({ behavior: 'smooth' });
@@ -131,9 +134,13 @@ export default function AdminDashboard({ onBack }) {
         stock: Math.max(0, Math.floor(Number(form.stock) || 0)),
         image_url: imageUrl || null,
         is_active: !!form.is_active,
+        colour_parts: form.multi_colour
+          ? [...new Set(form.colour_parts_text.split(',').map(part => part.trim()).filter(Boolean))]
+          : null,
         updated_at: new Date().toISOString()
       };
       if (!payload.name || !payload.slug) throw new Error('Please enter a product name.');
+      if (form.multi_colour && payload.colour_parts.length < 2) throw new Error('Add at least two colour sections, separated by commas (for example: Main Body, Other Part).');
       if (!Number.isFinite(payload.price_paise) || payload.price_paise < 0) throw new Error('Enter a valid price.');
       const query = editing
         ? supabase.from('products').update(payload).eq('id', editing)
@@ -188,6 +195,8 @@ export default function AdminDashboard({ onBack }) {
           <label>Stock quantity<input type="number" min="0" step="1" value={form.stock} onChange={e => setForm({...form,stock:e.target.value})}/></label>
           <label className="admin-full">Description<textarea rows="3" value={form.description} onChange={e => setForm({...form,description:e.target.value})}/></label>
           <label className="admin-full">Product photograph<input type="file" accept="image/*" onChange={e => setImageFile(e.target.files?.[0] || null)}/><small>Upload to the public product-images bucket. {imageFile?.name || ''}</small></label>
+          <label className="admin-check"><input type="checkbox" checked={form.multi_colour} onChange={e => setForm({...form,multi_colour:e.target.checked})}/> This product has multiple separately coloured parts</label>
+          {form.multi_colour && <label className="admin-full">Colour section names (separate with commas)<input value={form.colour_parts_text} onChange={e => setForm({...form,colour_parts_text:e.target.value})} placeholder="Main Body, Other Part"/><small>Example: Main Body, Handle, Base. Customers will choose a colour for each section.</small></label>}
           <label className="admin-check"><input type="checkbox" checked={form.is_active} onChange={e => setForm({...form,is_active:e.target.checked})}/> Visible in store</label>
           <div className="admin-full admin-form-actions"><button className="btn btn-light" disabled={saving}>{saving ? 'Saving…' : editing ? 'Save changes' : 'Add product'} <Plus size={16}/></button></div>
         </form>
