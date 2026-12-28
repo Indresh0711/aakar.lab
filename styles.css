@@ -167,3 +167,47 @@
 .admin-muted,.admin-footnote{color:#99958b;font-size:11px;line-height:1.7}
 .admin-footnote{margin-top:20px}
 @media(max-width:700px){.admin-page{padding:55px 6% 85px}.admin-top{display:block}.admin-top-actions{margin-top:20px}.admin-form{grid-template-columns:1fr}.admin-full{grid-column:auto}.admin-panel{padding:18px}.admin-product{gap:10px}.admin-product>img,.admin-product-placeholder{width:48px;height:48px;flex-basis:48px}.admin-product-actions{gap:4px}.admin-product-actions button{width:30px;height:30px}.admin-login{padding:24px}}
+
+
+/* PRODUCT DETAILS + COLOUR SELECTION */
+.product-image-button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:zoom-in}
+.product-image-button img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.product-image-button:hover img{transform:scale(1.045)}
+.product-image-button .placeholder-object{pointer-events:none}
+.product-info-button{width:100%;text-align:left;border:0;background:transparent;color:inherit;cursor:pointer}
+.product-info-button:hover h3{color:var(--lime)}
+.product-modal-backdrop{position:fixed;inset:0;z-index:30;background:#000c;display:grid;place-items:center;padding:24px;overflow-y:auto;backdrop-filter:blur(5px)}
+.product-modal{width:min(960px,100%);max-height:min(780px,calc(100vh - 48px));overflow:auto;position:relative;display:grid;grid-template-columns:1.05fr .95fr;background:#f0eee7;color:#171812;box-shadow:0 25px 90px #0009}
+.product-modal-close{position:absolute;right:14px;top:14px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#ffffffdc;color:#171812;display:grid;place-items:center}
+.product-modal-image{min-height:520px;background:#d9d7ce;display:grid;place-items:center;overflow:hidden}
+.product-modal-image>img{width:100%;height:100%;min-height:520px;max-height:720px;object-fit:contain}
+.modal-placeholder{width:100%;height:100%;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(circle,#c9c7b8,#aaa99b);color:#4b4b3e}
+.modal-placeholder span{font:10px 'DM Mono',monospace;letter-spacing:2px}
+.product-modal-details{padding:58px 42px 38px;display:flex;flex-direction:column;align-items:flex-start;overflow:auto}
+.product-modal-details .eyebrow{color:#777365;font-size:9px}
+.product-modal-details h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-1.8px;font-weight:500;margin:18px 0 12px}
+.product-modal-price{font-size:23px;font-weight:600;margin-bottom:20px}
+.product-modal-description{font-size:13px;line-height:1.8;color:#666458;margin:0 0 25px}
+.modal-detail-line{width:100%;display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid #d3d0c5;font-size:11px}
+.modal-detail-line span{color:#777365}
+.modal-detail-line strong{font-weight:600;text-align:right}
+.colour-picker{width:100%;margin-top:24px}
+.colour-picker-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;margin-bottom:15px}
+.colour-picker-heading strong{font-weight:600}
+.colour-swatches{display:flex;flex-wrap:wrap;gap:12px}
+.colour-swatch{width:30px;height:30px;border-radius:50%;border:2px solid #f0eee7;outline:1px solid #bcb9ad;cursor:pointer;transition:transform .15s,outline-color .15s}
+.colour-swatch:hover{transform:scale(1.1)}
+.colour-swatch.selected{outline:2px solid #171812;outline-offset:3px}
+.colour-black{background:#171717}.colour-white{background:#fff}.colour-grey{background:#898989}.colour-red{background:#b52c2c}.colour-blue{background:#315d9b}.colour-green{background:#4e7752}.colour-yellow{background:#e2c64d}.colour-beige{background:#cbb99a}
+.modal-add-button{width:100%;margin-top:32px;justify-content:center;gap:12px}
+.modal-note{font-size:10px;line-height:1.7;color:#777365;margin:15px 0 0}
+.cart-colour{display:block;margin-top:7px;color:#aaa69c;font-size:11px}
+@media(max-width:760px){
+ .product-modal-backdrop{padding:12px;align-items:start}
+ .product-modal{grid-template-columns:1fr;max-height:calc(100vh - 24px)}
+ .product-modal-image{min-height:270px;height:34vh;max-height:360px}
+ .product-modal-image>img,.modal-placeholder{min-height:270px;max-height:360px}
+ .product-modal-details{padding:28px 23px 26px}
+ .product-modal-details h2{font-size:32px;margin-top:12px}
+ .product-modal-close{position:fixed;right:22px;top:22px}
+}
